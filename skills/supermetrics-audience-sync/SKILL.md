@@ -57,18 +57,18 @@ Performance Max as an audience signal), not only Search.
    ad account via `accounts_discovery`, and call `activation_audience_list`. Call
    `activation_audience_create` only after the user asks for a new list and approves the exact name
    (one line, max 255 bytes). Never retry a failed create without listing first.
-4. **Collect Google consent.** Before any Google (`AW`) upload, show the Google Customer Match
-   policy notice with its policy link and ask the EEA, UK and Switzerland yes/no consent question
-   per the active tool parameters. Never infer consent; set `ad_user_data` and `ad_personalization`
-   to `GRANTED` or `DENIED` from the user's answer.
-5. **Confirm and save.** Summarise source, filters, date range, mapped identifier fields and target
+4. **Confirm and save.** Summarise source, filters, date range, mapped identifier fields and target
    audience(s), and state that the sync is **add-only** (it never removes existing members; remove
    members in Meta Ads Manager or Google Ads). Save with `manage_activation_query` (`FA`:
    `config.audience_id`; `AW`: `config.user_list_id`) and resolve anything in `missing`.
-6. **Confirm and run.** Get explicit confirmation before calling `activation_query_run`. Poll
+5. **Collect Google consent and run.** Google consent is asked on every run, not when the sync is
+   saved. For a sync with a Google (`AW`) destination, show the Google Customer Match policy notice
+   with its policy links and ask the EEA, UK and Switzerland yes/no consent question per the active
+   tool parameters, then send the user's answer with the run. Never infer consent or reuse an earlier
+   answer. Get explicit confirmation before calling `activation_query_run`. Poll
    `activation_query_status` until terminal. Never re-run while `RUNNING` or after an unknown
    outcome without checking status first.
-7. **Report and hand off.** Share per-destination status and any failure reasons. Note that Google
+6. **Report and hand off.** Share per-destination status and any failure reasons. Note that Google
    Customer Match lists can take **up to 48 hours** to populate. If a sync setup needs changes
    after it has run or failed, create a new sync. Hand off to `supermetrics-campaign-management` to
    target or exclude the synced list (lookalikes are created from the synced seed list in Meta Ads
