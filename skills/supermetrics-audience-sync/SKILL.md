@@ -61,11 +61,13 @@ Performance Max as an audience signal), not only Search.
    audience(s), and state that the sync is **add-only** (it never removes existing members; remove
    members in Meta Ads Manager or Google Ads). Save with `manage_activation_query` (`FA`:
    `config.audience_id`; `AW`: `config.user_list_id`) and resolve anything in `missing`.
-5. **Collect Google consent and run.** Google consent is asked on every run, not when the sync is
-   saved. For a sync with a Google (`AW`) destination, show the Google Customer Match policy notice
-   with its policy links and ask the EEA, UK and Switzerland yes/no consent question per the active
-   tool parameters, then send the user's answer with the run. Never infer consent or reuse an earlier
-   answer. Get explicit confirmation before calling `activation_query_run`. Poll
+5. **Confirm and run, with Google consent.** Get explicit confirmation before calling
+   `activation_query_run`. Google consent is answered at the run, not when the sync is saved. The
+   first run of a sync with a Google (`AW`) destination is refused with Google's Customer Match
+   notice and the EEA, UK and Switzerland yes/no consent question: show it to the user as given,
+   with its links, and run again with `google_ads_consent` (`GRANTED` for yes, `DENIED` for no).
+   Never infer consent. Later runs of the same sync reuse that answer; send `google_ads_consent`
+   again only when the user wants to change it. Poll
    `activation_query_status` until terminal. Never re-run while `RUNNING` or after an unknown
    outcome without checking status first.
 6. **Report and hand off.** Share per-destination status and any failure reasons. Note that Google
