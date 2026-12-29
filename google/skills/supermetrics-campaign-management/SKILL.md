@@ -120,4 +120,5 @@ If the user wants to target, exclude, or seed a lookalike from a customer list (
 CRM leads, paying customers) that is not yet in the ad account or needs refreshing from a
 connected source such as HubSpot, Shopify, Google Sheets or BigQuery, use the
 `supermetrics-audience-sync` skill to sync the list into Meta or Google first, then come back
-to target it here.
+to target it here. The same skill covers offline and CRM conversion syncs (closed deals,
+qualified leads, orders) to a Meta dataset through the Conversions API.

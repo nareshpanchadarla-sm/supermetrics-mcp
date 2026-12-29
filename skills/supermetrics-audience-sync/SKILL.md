@@ -77,7 +77,8 @@ Performance Max as an audience signal), not only Search.
 ## Conversion sync (Meta Conversions API)
 
 Sends offline/CRM conversion events (leads, deals, purchases) to a Meta dataset using the same
-tools with `type: "conversions"` and destination `ds_id: "FCO"`.
+tools with `type: "conversions"` and destination `ds_id: "FCO"`. See the
+[user guide](https://docs.supermetrics.com/docs/how-to-send-conversions-to-meta-from-ai-chats).
 
 - **Dataset lookup:** Call `activation_audience_list(ds_id="FA", account_id=..., kind="conversion")`.
   `FCO` is a destination code only and has no listing. Datasets cannot be created here.
