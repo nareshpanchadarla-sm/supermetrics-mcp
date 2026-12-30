@@ -13,6 +13,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- `supermetrics-campaign-management` skill: links to `supermetrics-audience-sync` for offline and CRM conversion syncs to Meta.
+- `supermetrics-audience-sync` skill: links to the Meta conversion sync user guide. The description adds conversion sync triggers ("upload closed-won deals to Meta", "send offline conversions", "send Shopify orders to the Meta Conversions API") in place of the list of Google surfaces, which stays in the skill body, and the display name is now "Audience & Conversion Sync".
 - `supermetrics-marketing-data-queries` skill (Meta Ads reference): Collection ad covers accept `photo_id`, `image_hash`, `image_url`, `video_id` or `upload_ref`; `image_hash` and `image_url` covers upload to the Page as unpublished Page photos not shown on the Page.
 
 ## [2.7.0] - 2026-12-22
