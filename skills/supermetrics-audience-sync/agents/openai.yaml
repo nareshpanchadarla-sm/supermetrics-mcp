@@ -1,6 +1,6 @@
 interface:
-  display_name: "Audience Sync"
-  short_description: "Sync customer lists and offline conversions to ad platforms"
+  display_name: "Audience & Conversion Sync"
+  short_description: "Sync customer lists and send conversions to Meta"
   icon_small: "./assets/icon-small.png"
   brand_color: "#F6252F"
   default_prompt: "Sync my HubSpot customers to a Meta Custom Audience"
