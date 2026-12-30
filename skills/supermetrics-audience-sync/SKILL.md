@@ -3,13 +3,13 @@ name: supermetrics-audience-sync
 description: >-
   Syncs first-party customer lists (emails, phone numbers) from connected CRM, ecommerce,
   spreadsheet or warehouse sources (HubSpot, Shopify, Google Sheets, BigQuery) into Meta Custom
-  Audiences and Google Customer Match lists (Search, YouTube, Display, Gmail, Demand Gen, App,
-  Hotel, and Performance Max audience signals), and sends offline/CRM conversion events (leads,
-  deals, purchases) to Meta Conversions API datasets. Use when the user asks to "sync my HubSpot
-  contacts to Meta", "upload our buyers list to Google Customer Match", "build a suppression list
-  of existing customers from Shopify", "send past purchasers for a 1% lookalike", "exclude paying
-  customers from cold ads using our CRM", or "send offline CRM conversions to Meta CAPI". Don't use
-  for interest targeting, reach estimates, Advantage+ Audience settings, or targeting an existing
+  Audiences and Google Customer Match lists, and sends offline and CRM conversion events (closed
+  deals, qualified leads, orders) to Meta Conversions API datasets. Use when the user asks to "sync
+  my HubSpot contacts to Meta", "upload our buyers list to Google Customer Match", "build a
+  suppression list of existing customers from Shopify", "send past purchasers for a 1% lookalike",
+  "exclude paying customers from cold ads using our CRM", "upload closed-won deals to Meta", "send
+  offline conversions", or "send Shopify orders to the Meta Conversions API". Don't use for
+  interest targeting, reach estimates, Advantage+ Audience settings, or targeting an existing
   lookalike or custom audience already on the ad account (use supermetrics-campaign-management).
 ---
 
@@ -79,7 +79,8 @@ Performance Max as an audience signal), not only Search.
 ## Conversion sync (Meta Conversions API)
 
 Sends offline/CRM conversion events (leads, deals, purchases) to a Meta dataset using the same
-tools with `type: "conversions"` and destination `ds_id: "FCO"`.
+tools with `type: "conversions"` and destination `ds_id: "FCO"`. See the
+[user guide](https://docs.supermetrics.com/docs/how-to-send-conversions-to-meta-from-ai-chats).
 
 - **Dataset lookup:** Call `activation_audience_list(ds_id="FA", account_id=..., kind="conversion")`.
   `FCO` is a destination code only and has no listing. Datasets cannot be created here.
